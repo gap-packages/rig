@@ -59,7 +59,7 @@ If you want to see some examples follow this link.
 
 Examples
 --------
-Here you will find many examples (constructions of racks and quandles, quandle 2-cocycles abelian extensions, quandle colorings and 2-cocyle invariants of knots, calculations related to Nichols algebras...
+Here you will find many examples (constructions of racks and quandles, quandle 2-cocycles abelian extensions, quandle colorings and 2-cocycle invariants of knots, calculations related to Nichols algebras...
 
 References
 ----------
