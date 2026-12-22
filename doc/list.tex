@@ -190,7 +190,7 @@ return the rank of <rack>. If <rack> is a quandle, the result is 1.
 
 \>AutomorphismGroup( <rack> )
 
-returns the group of automorphism of <rack>. For example:
+returns the group of automorphisms of <rack>. For example:
 
 \beginexample
 gap> AutomorphismGroup(TrivialRack(3));
@@ -435,7 +435,7 @@ gap> Display(Braiding(TrivialRack(2)));
 
 \>SubracksUpToIso ( <rack>, <subr>, <n> )
 
-returns all the subracks of <rack> containing <subr> of size less or equal than
+returns all the subracks of <rack> containing <subr> of size less than or equal to
 <n> (up to rack isomorphism).
 
 \beginexample
@@ -466,7 +466,7 @@ false
 
 \>IsHomogeneous ( <rack> )
 
-returns true is the automorphism group of the rack acts transitively on <rack>.
+returns true if the automorphism group of the rack acts transitively on <rack>.
 
 \>IsHomologous( <rack>, <q1>, <q2> )
 \>TorsionGenerators( <rack>, <n> )
@@ -555,7 +555,7 @@ gap> NrHurwitzOrbits(r, 3, 8);
 
 \>SizesHurwitzOrbits( <rack>, <n> )
 
-returns the sizes all <n>-Hurwitz orbits of <rack>.
+returns the sizes of all <n>-Hurwitz orbits of <rack>.
 
 \beginexample
 gap> r := TetrahedronRack();;
