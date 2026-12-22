@@ -17,6 +17,7 @@ DeclareGlobalFunction("AffineRack");
 DeclareGlobalFunction("AffineSimpleQuandle");
 DeclareGlobalFunction("RackFromAConjugacyClass");
 DeclareGlobalFunction("RackFromConjugacyClasses");
+DeclareGlobalFunction("RackFromGroupElements");
 DeclareGlobalFunction("CoreRack");
 DeclareGlobalFunction("HomogeneousRack");
 DeclareGlobalFunction("TetrahedronRack");

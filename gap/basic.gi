@@ -509,23 +509,32 @@ InstallGlobalFunction("InverseTetrahedronRack", function()
   return RackFromAConjugacyClass(AlternatingGroup(4),(1,3,2));
 end);
 
-### Creates a Rack object from the conjugacy classes of <g1,g2,...> in the group <group>
-InstallGlobalFunction("RackFromConjugacyClasses", function(group, list)
-  local c, z, xx, gg, t, i, j, g, m, tmp;
-  gg := [];
-  for g in list do
-    c := ConjugacyClass(group, g);
-    gg := Concatenation(gg, Elements(c));
-  od;
-  m := NullMat(Size(gg), Size(gg));
-  for i in [1..Size(gg)] do
-    for j in [1..Size(gg)] do
-      m[i][j] := Position(gg, gg[i]*gg[j]*Inverse(gg[i]));
+### Creates the rack on the elements of the list <elms>, with x>y = xyx^-1.
+### The list must be closed under this operation.
+InstallGlobalFunction("RackFromGroupElements", function(elms)
+  local m, i, j, tmp;
+  m := NullMat(Size(elms), Size(elms));
+  for i in [1..Size(elms)] do
+    for j in [1..Size(elms)] do
+      m[i][j] := Position(elms, elms[i]*elms[j]*Inverse(elms[i]));
+      if m[i][j] = fail then
+        Error("the elements are not closed under conjugation");
+      fi;
     od;
   od;
   tmp := RackFromAMatrix(m);
-  tmp.labels := gg;
+  tmp.labels := elms;
   return tmp;
+end);
+
+### Creates a Rack object from the conjugacy classes of <g1,g2,...> in the group <group>
+InstallGlobalFunction("RackFromConjugacyClasses", function(group, list)
+  local gg, g;
+  gg := [];
+  for g in list do
+    gg := Concatenation(gg, Elements(ConjugacyClass(group, g)));
+  od;
+  return RackFromGroupElements(gg);
 end);
 
 InstallGlobalFunction("RackOrbit", function(rack, i)
@@ -900,6 +909,11 @@ end);
 ### Contruct the rack given by permutations
 ###     gap> Rack((2,3), (1,3), (1,2));
 ###     gap> Rack([(2,3), (1,3), (1,2)]);
+###
+### EXAMPLE:
+### Construct the rack given by conjugation on a set, i.e. a strictly
+### sorted list, of group elements
+###     gap> Rack(Set([(2,3), (1,3), (1,2)]));
 InstallGlobalFunction("Rack", function(arg)
   local group, reps;
 
@@ -923,10 +937,13 @@ InstallGlobalFunction("Rack", function(arg)
   # The argument is a list
   # OPTIONS
   # 1) A list of conjugacy classes (all clases *MUST* have the same acting domain!)
-  # 2) A list of permutations
+  # 2) A set of group elements
+  # 3) A list of permutations
   if IsList(arg[1]) then
     if IsConjugacyClassGroupRep(arg[1][1]) then
       return RackFromConjugacyClasses(ActingDomain(arg[1][1]), List(arg[1], Representative));
+    elif IsMultiplicativeElementWithInverseCollection(arg[1]) and IsSSortedList(arg[1]) then
+      return RackFromGroupElements(arg[1]);
     elif IsPerm(arg[1][1]) then
       return RackFromPermutations(arg[1]);
     fi;
