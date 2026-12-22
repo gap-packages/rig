@@ -292,13 +292,18 @@ gap> Display(r.matrix);
 
 \>Rack( <set> )
 
-creates a rack structure from the elements of the <set>. For example:
+creates a rack structure from the elements of the <set>, which must be a
+strictly sorted list of group elements that is closed under conjugation. The
+operation is the same as for a conjugacy class. For example:
 
 \beginexample
 gap> set := Set([(1,2),(2,3),(1,3)]);;
 gap> Rack(set) = Rack(SymmetricGroup(3), (1,2));
 true
 \endexample
+
+A list of permutations that is not strictly sorted is treated as in
+`RackFromPermutations'.
 
 \>BoundaryMap( <rack>, <n> ) F 
 
