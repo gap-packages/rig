@@ -1,5 +1,5 @@
 ### List of planar diagrams
-### Taken from http://www.indiana.edu/~knotinfo
+### Taken from https://knotinfo.org
 pd3_1 := [[1, 5, 2, 4], [3, 1, 4, 6], [5, 3, 6, 2]];
 pd4_1 := [[4, 2, 5, 1], [8, 6, 1, 5], [6, 3, 7, 4], [2, 7, 3, 8]];
 pd5_1 := [[2, 8, 3, 7], [4, 10, 5, 9], [6, 2, 7, 1], [8, 4, 9, 3], [10, 6, 1, 5]];
